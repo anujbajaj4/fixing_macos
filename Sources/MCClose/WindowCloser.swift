@@ -139,12 +139,13 @@ enum WindowCloser {
             if MissionControl27.isSpacesElement(identifier: identifier) { return }   // desktops strip (macOS 27)
             let title = AX.string(el, kAXTitleAttribute) ?? ""
             if title == "Spaces Bar" { return }                                         // desktops strip (macOS 15)
-            if depth > 0, !title.isEmpty,
+            let windowID = depth > 0 ? AX.uint32(el, MissionControl27.windowIDAttribute) : nil
+            if depth > 0, ThumbnailFilter.isIdentified(title: title, hasWindowID: windowID != nil),
                ThumbnailFilter.isWindowThumbnail(role: role, ancestorTitles: ancestors, identifier: identifier),
                let frame = AX.frame(el), frame.width > 20, frame.height > 20 {
                 found.append(Thumbnail(element: el, title: title, frame: frame,
                                        appBundleID: MissionControl27.bundleID(fromThumbnailIdentifier: identifier),
-                                       windowID: AX.uint32(el, MissionControl27.windowIDAttribute),
+                                       windowID: windowID,
                                        spaceID: MissionControl27.spaceID(fromThumbnailIdentifier: identifier)))
                 return   // nothing to find inside a thumbnail
             }

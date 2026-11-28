@@ -181,6 +181,11 @@ enum ThumbnailFilter {
         !excludedRoles.contains(role) && !ancestorTitles.contains("Spaces Bar")
             && !identifier.hasPrefix("mc.")   // macOS 27: mc.spaces.add and other controls
     }
+
+    /// Untitled elements are normally containers to walk through, not thumbnails. On macOS 27
+    /// a thumbnail carrying its window's ID is a window even without a title: Mission Control
+    /// leaves some untitled (seen on 27.2.1 with Microsoft Word and Tailscale).
+    static func isIdentified(title: String, hasWindowID: Bool) -> Bool { !title.isEmpty || hasWindowID }
 }
 
 /// Mission Control on macOS 27 (reported by Hammerspoon, Glide and PaperWM developers):

@@ -1,6 +1,10 @@
 Control any window right from Mission Control: point at it, then use the buttons on its corner or a shortcut.
 
-## What's new in 1.5.0
+## What's new in 1.5.1
+- **Buttons on every window, including untitled ones.** On macOS 27, Mission Control shows some apps' windows without a title (seen with Microsoft Word and Tailscale), and MC Close skipped them. It now recognises every window Mission Control shows, titled or not.
+- Updating from 1.5.0 keeps your Accessibility permission.
+
+## In 1.5.0
 - **Buttons only on the windows you can see.** On macOS 27, Mission Control keeps the layouts of all your Spaces at once, stacked on top of each other, and earlier versions drew buttons for all of them: rows floated over empty wallpaper, and real windows were skipped because they overlapped another Space's windows. MC Close now draws buttons only on the windows Mission Control is showing, so every visible window gets its own.
 - **Buttons when you start from a full-screen app.** Opening Mission Control from a full-screen app now gives every window shown its buttons, within about a second. (This replaces 1.4.2's approach of remembering windows from other Spaces, which put buttons on the wrong thumbnails.)
 - **Always the right window.** macOS 27 tells MC Close exactly which window each thumbnail is, so MC Close no longer guesses from titles there (which failed for Terminal, Chrome, Activity Monitor and others). Two windows of one app, or several Finder windows, each get their own buttons.

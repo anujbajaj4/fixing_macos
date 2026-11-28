@@ -209,6 +209,10 @@ check(ShownTiles.index(of: 8574, in: [nil, 9702, 8574]) == 2, "two windows of on
 check(ShownTiles.index(of: 8574, in: [nil, 9702]) == nil, "window not listed (yet): no match, never a guess")
 check(MissionControl27.spaceID(fromThumbnailIdentifier: "com.apple.TextEdit.space.401") == 401, "space from identifier")
 check(MissionControl27.spaceID(fromThumbnailIdentifier: "mc.spaces.add") == nil, "controls have no space")
+// Seen on 27.2.1: Mission Control leaves some apps' thumbnails untitled (Microsoft Word, Tailscale).
+check(ThumbnailFilter.isIdentified(title: "", hasWindowID: true), "an untitled thumbnail with a window ID is a window")
+check(!ThumbnailFilter.isIdentified(title: "", hasWindowID: false), "an untitled element without one is a container (macOS 15's Dock)")
+check(ThumbnailFilter.isIdentified(title: "Notes", hasWindowID: false), "a titled thumbnail counts as before")
 
 // MARK: ButtonLayout (fixed buttons on every thumbnail)
 let thumbA = CGRect(x: 100, y: 200, width: 400, height: 300)
