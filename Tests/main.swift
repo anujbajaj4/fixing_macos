@@ -313,5 +313,32 @@ check(WindowAction.allCases.allSatisfy { a in
       }, "Settings shows the same keys as the menu")
 check(WindowAction.quitApp.isAppAction && !WindowAction.close.isAppAction, "quit acts on the app, close on the window")
 
+// MARK: Desktop names
+// Real values from macOS 27: the origin WindowManager reports is the cell's centre.
+let collapsedBar: [CGRect?] = [CGRect(x: 690.5, y: -0.5, width: 168.4, height: 129), CGRect(x: 778.5, y: -0.5, width: 168.4, height: 129)]
+let openBar: [CGRect?] = [CGRect(x: 564.5, y: 95.5, width: 168.4, height: 129), CGRect(x: 735, y: 95.5, width: 168.4, height: 129)]
+func label(_ cells: [CGRect?], _ i: Int, text: CGFloat = 40, top: CGFloat = 0, editing: Bool = false) -> DesktopLabel.Layout? {
+    DesktopLabel.layout(cells: cells, index: i, displayTop: top, textWidth: text, editing: editing)
+}
+check(label(openBar, 0)?.centre == CGPoint(x: 564.5, y: 149), "label sits on Desktop 1, thumbnails showing")
+check(label(collapsedBar, 1)?.centre == CGPoint(x: 778.5, y: 53), "label sits on Desktop 2, names only")
+check(label(collapsedBar, 0)?.collapsed == true && label(openBar, 0)?.collapsed == false, "collapsed bar recognised")
+check(label(collapsedBar.map { $0?.offsetBy(dx: 0, dy: 900) }, 0, top: 900)?.collapsed == true, "collapsed bar on a display below")
+check(label(collapsedBar, 0, text: 300)?.box.width == 86, "a long name never overlaps its neighbour")
+check(label(openBar, 0, text: 10)?.box.width == 96, "a short name still covers “Desktop N”")
+check(label(openBar, 0, editing: true)?.centre == label(openBar, 0)?.centre, "editing doesn't move the name")
+check(label([nil, openBar[1]], 0) == nil && label(openBar, 5) == nil, "unreadable cells get no label")
+check(DesktopLabel.cleaned("  Work ") == "Work" && DesktopLabel.cleaned("a\nb") == "a b", "names are tidied")
+check(DesktopLabel.cleaned("   ") == nil, "an empty name goes back to Desktop N")
+check(TypingKey.of(keycode: 0, flags: 0, character: "a") == .type, "letters go into the name")
+check(TypingKey.of(keycode: 36, flags: 0, character: "\r") == .type && TypingKey.of(keycode: 53, flags: 0, character: "\u{1b}") == .type,
+      "Return and Esc reach the name")
+check(TypingKey.of(keycode: 9, flags: cmd, character: "v") == .paste, "⌘V pastes into the name")
+check(TypingKey.of(keycode: 13, flags: cmd, character: "w") == .ignore && TypingKey.of(keycode: 12, flags: cmd, character: "q") == .ignore,
+      "⌘W and ⌘Q do nothing while typing a name")
+check(TypingKey.of(keycode: 48, flags: cmd, character: "\t") == .pass && TypingKey.of(keycode: 20, flags: cmd | Shortcut.shift, character: "3") == .pass,
+      "⌘Tab and screenshots still work while typing")
+check(TypingKey.of(keycode: 123, flags: Shortcut.control, character: nil) == .pass, "⌃← still switches desktops")
+
 print("\(count - failures)/\(count) passed")
 exit(failures == 0 ? 0 : 1)

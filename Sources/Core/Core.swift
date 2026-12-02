@@ -71,7 +71,7 @@ enum WindowMatcher {
         /// Among loose matches: a title that is only the app's name never wins a tie (a helper
         /// window called "Preview" next to a document), and a title contained in another
         /// candidate's title loses to it ("Report" loses to "Report draft"). Titles that
-        /// merely differ in length stay a tie, so MC Close still refuses to guess.
+        /// merely differ in length stay a tie, so Mission Control Fixed still refuses to guess.
         func mostSpecific(_ list: [Int]) -> [Int] {
             guard list.count > 1 else { return list }
             let named = list.filter { normalize(candidates[$0].title) != normalize(candidates[$0].appName) }
@@ -511,4 +511,58 @@ enum Shortcut {
 
     /// For menus and the welcome window.
     static let summary = "⌘W close · ⌘M minimize · ⌃⌘F full screen · ⌥⌘F zoom · ⌘H hide app · ⌘Q quit app"
+}
+
+// MARK: - Desktop names
+
+/// Where a desktop's name goes in Mission Control's Spaces bar (macOS 27).
+enum DesktopLabel {
+    /// Each label's window keeps this size; only the box drawn inside it changes. (macOS
+    /// animates a window that changes size, which stretched the text for a moment.)
+    static let windowSize = CGSize(width: 240, height: 28)
+
+    struct Layout: Equatable { let centre: CGPoint; let box: CGSize; let collapsed: Bool }
+
+    /// `cells` are the Spaces bar's buttons as WindowManager reports them: the origin is the
+    /// cell's *centre*, and "Desktop N" is drawn 11 pt above the cell's bottom edge. Collapsed
+    /// (names only, no thumbnails), the cells sit half above the top of the screen.
+    static func layout(cells: [CGRect?], index i: Int, displayTop: CGFloat, textWidth: CGFloat, editing: Bool) -> Layout? {
+        guard cells.indices.contains(i), let c = cells[i] else { return nil }
+        let gaps = [i - 1, i + 1].filter(cells.indices.contains).compactMap { cells[$0].map { abs($0.minX - c.minX) } }
+        let maxWidth = min(max(40, (gaps.min() ?? c.width) - 2), windowSize.width)
+        // Wide enough to cover the "Desktop N" underneath.
+        let width = min(max(textWidth + (editing ? 32 : 20), editing ? 130 : 96), maxWidth)
+        let collapsed = c.minY - displayTop < c.height / 4
+        return Layout(centre: CGPoint(x: c.minX, y: c.minY + c.height / 2 - 11),
+                      box: CGSize(width: width, height: collapsed ? 24 : editing ? 22 : 18),
+                      collapsed: collapsed)
+    }
+
+    /// What to save for a typed name; nil goes back to "Desktop N".
+    static func cleaned(_ s: String) -> String? {
+        let t = s.split(whereSeparator: \.isNewline).joined(separator: " ").trimmingCharacters(in: .whitespaces)
+        return t.isEmpty ? nil : t
+    }
+}
+
+/// What a key press does while a desktop's name is being edited in Mission Control.
+enum TypingKey: Equatable {
+    case type                              // into the name
+    case selectAll, copy, paste, cut
+    case ignore                            // ⌘W and the like: must not reach the app behind, nor act on a window
+    case pass                              // macOS's own: ⌃ combinations, ⌘Tab, ⌘Space, screenshots, F3
+
+    static func of(keycode: Int64, flags: UInt64, character: String?) -> TypingKey {
+        if flags & Shortcut.control != 0 || [99, 160].contains(keycode) { return .pass }
+        guard flags & Shortcut.command != 0 else { return .type }
+        if [51, 123, 124].contains(keycode) { return .type }   // ⌘⌫, ⌘←, ⌘→ edit text too
+        guard let c = character?.lowercased(), c.count == 1, c.first?.isLetter == true else { return .pass }
+        switch c {
+        case "a": return .selectAll
+        case "c": return .copy
+        case "v": return .paste
+        case "x": return .cut
+        default:  return .ignore
+        }
+    }
 }

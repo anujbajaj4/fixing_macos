@@ -1,6 +1,12 @@
-Control any window right from Mission Control: point at it, then use the buttons on its corner or a shortcut.
+Control your windows and name your desktops, right in Mission Control.
 
-## What's new in 1.5.1
+## What's new in 2.0.0
+- **MC Close is now Mission Control Fixed.** It's the same app with a new name, because it now does more than close windows. Updating replaces MC Close and keeps your settings and Accessibility permission.
+- **Name your desktops (macOS 27).** Move the pointer to the top of Mission Control, click "Desktop 1" and type. Return saves, Esc cancels, and an empty name goes back to "Desktop 1". Names stay with their desktop when you reorder them.
+- **Your desktop's name in the menu bar (macOS 27).** It takes the icon's place, so there's nothing extra up there. Click it for the menu. Prefer the icon? Settings ▸ Desktops.
+- **Settings in tabs:** Windows, Shortcuts, Desktops and General.
+
+## In 1.5.1
 - **Buttons on every window, including untitled ones.** On macOS 27, Mission Control shows some apps' windows without a title (seen with Microsoft Word and Tailscale), and MC Close skipped them. It now recognises every window Mission Control shows, titled or not.
 - Updating from 1.5.0 keeps your Accessibility permission.
 
@@ -53,8 +59,8 @@ Paste this into Terminal (no password needed):
 curl -fsSL https://anujbajaj4.github.io/fixing_macos/install.sh | bash
 ```
 
-Already have MC Close? It offers the update itself within a month, or choose **Check for Updates** in its menu. After updating, macOS asks for Accessibility again: switch MC Close on once more.
+Already have MC Close? It offers the update itself within a month, or choose **Check for Updates** in its menu. From 1.5.0 or later, the Accessibility permission carries over.
 
-Or download **MCClose.dmg** below and drag MC Close to Applications. Because the app isn't notarized by Apple, macOS will say it "could not verify" it: click **Done**, then System Settings ▸ Privacy & Security ▸ **Open Anyway**. The Terminal command avoids this.
+Or download **MCClose.dmg** below and drag Mission Control Fixed to Applications (and delete MCClose from there if you have it). Because the app isn't notarized by Apple, macOS will say it "could not verify" it: click **Done**, then System Settings ▸ Privacy & Security ▸ **Open Anyway**. The Terminal command avoids this.
 
 Needs macOS 13 (Ventura) or later. Works on Apple silicon and Intel Macs.

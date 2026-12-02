@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MC Close: close, minimize and zoom windows from Mission Control on Mac</title>
-<meta name="description" content="Mission Control on your Mac has no close buttons. MC Close puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, plus shortcuts like ⌘W. Free and open source, for macOS 13 or later.">
+<title>Mission Control Fixed: close windows and name desktops in Mission Control on Mac</title>
+<meta name="description" content="Mission Control on your Mac has no close buttons. Mission Control Fixed puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, plus shortcuts like ⌘W, and lets you name your desktops. Free and open source, for macOS 13 or later.">
 <link rel="canonical" href="https://anujbajaj4.github.io/fixing_macos/">
 <meta name="theme-color" content="#F4F5F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
@@ -18,25 +18,26 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MC Close">
+<meta property="og:site_name" content="Mission Control Fixed">
 <meta property="og:title" content="Close windows from Mission Control">
 <meta property="og:description" content="Close, minimize, full-screen and zoom any window right from Mission Control. Free and open source, for Mac.">
 <meta property="og:url" content="https://anujbajaj4.github.io/fixing_macos/">
 <meta property="og:image" content="https://anujbajaj4.github.io/fixing_macos/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The MC Close app icon next to the words: Close windows from Mission Control.">
+<meta property="og:image:alt" content="The Mission Control Fixed app icon next to the words: Close windows from Mission Control.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "MC Close",
-  "description": "A free macOS menu-bar app that puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, plus shortcuts such as ⌘W.",
+  "name": "Mission Control Fixed",
+  "alternateName": "MC Close",
+  "description": "A free macOS menu-bar app that puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, plus shortcuts such as ⌘W, and lets you name your desktops on macOS 27.",
   "url": "https://anujbajaj4.github.io/fixing_macos/",
   "installUrl": "https://anujbajaj4.github.io/fixing_macos/#get-started",
   "downloadUrl": "https://github.com/anujbajaj4/fixing_macos/releases/latest/download/MCClose.dmg",
-  "softwareVersion": "1.5.1",
+  "softwareVersion": "2.0.0",
   "operatingSystem": "macOS 13 or later",
   "applicationCategory": "UtilitiesApplication",
   "license": "https://opensource.org/licenses/MIT",
@@ -50,15 +51,17 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type": "Question", "name": "Can I close windows from Mission Control on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not with macOS alone: Mission Control has no close buttons. MC Close is a free menu-bar app that puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under the pointer."}},
-    {"@type": "Question", "name": "Is MC Close made by Apple?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an independent, open-source app under the MIT licence."}},
+    {"@type": "Question", "name": "Can I close windows from Mission Control on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not with macOS alone: Mission Control has no close buttons. Mission Control Fixed is a free menu-bar app that puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under the pointer."}},
+    {"@type": "Question", "name": "Can I rename desktops (Spaces) on a Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Not with macOS alone: they're always Desktop 1, Desktop 2 and so on. With Mission Control Fixed on macOS 27, move the pointer to the top of Mission Control, click a desktop's name and type. The menu bar shows the name of the desktop you're on."}},
+    {"@type": "Question", "name": "What happened to MC Close?", "acceptedAnswer": {"@type": "Answer", "text": "It's the same app: from version 2.0.0 MC Close is called Mission Control Fixed. Updating replaces it and keeps your settings and permission."}},
+    {"@type": "Question", "name": "Is Mission Control Fixed made by Apple?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an independent, open-source app under the MIT licence."}},
     {"@type": "Question", "name": "Does it work on macOS 27?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works on macOS 13 Ventura or later, including macOS 27, where Apple moved Mission Control into a part of macOS called WindowManager. Apple silicon and Intel."}},
-    {"@type": "Question", "name": "Why does it need Accessibility permission?", "acceptedAnswer": {"@type": "Answer", "text": "macOS only lets an app see Mission Control's windows and press another window's buttons if you allow it under Privacy & Security, Accessibility. MC Close uses it only for that."}},
+    {"@type": "Question", "name": "Why does it need Accessibility permission?", "acceptedAnswer": {"@type": "Answer", "text": "macOS only lets an app see Mission Control's windows and press another window's buttons if you allow it under Privacy & Security, Accessibility. Mission Control Fixed uses it only for that."}},
     {"@type": "Question", "name": "Does it slow down my Mac or my typing?", "acceptedAnswer": {"@type": "Answer", "text": "No. It only listens to the keyboard and mouse while Mission Control is open; the rest of the time it isn't in the path of your typing or clicks at all."}},
     {"@type": "Question", "name": "Can I choose which buttons appear?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. In Settings you tick which buttons show (close, minimize, full screen, zoom, hide app, quit app), drag them into any order and pick their colours, including Graphite."}},
     {"@type": "Question", "name": "Why does macOS say it can't verify the app?", "acceptedAnswer": {"@type": "Answer", "text": "Apple only vouches for apps signed with a paid Developer ID, and this free app isn't. Install with the Terminal command and you never see the warning. With the .dmg, click Done, then System Settings, Privacy & Security, Open Anyway."}},
     {"@type": "Question", "name": "Is it safe to paste a command into Terminal?", "acceptedAnswer": {"@type": "Answer", "text": "The command downloads the latest release from GitHub, copies the app into Applications and opens it. It never asks for your Mac password, and you can read the installer first."}},
-    {"@type": "Question", "name": "How do I remove it?", "acceptedAnswer": {"@type": "Answer", "text": "Quit it from its menu and drag MC Close from Applications to the Trash. To remove its Accessibility entry too, run tccutil reset Accessibility io.github.anujbajaj4.MCClose."}}
+    {"@type": "Question", "name": "How do I remove it?", "acceptedAnswer": {"@type": "Answer", "text": "Quit it from its menu and drag Mission Control Fixed from Applications to the Trash. To remove its Accessibility entry too, run tccutil reset Accessibility io.github.anujbajaj4.MCClose."}}
   ]
 }
 </script>
@@ -301,7 +304,8 @@ code, kbd, .mono { font-family: var(--font-mono); }
   box-shadow: var(--shadow-glass), 0 0 0 1px var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 18px/1 var(--font-display); letter-spacing: -0.01em; }
-.brand svg { width: 30px; height: 30px; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+@media (max-width: 460px) { .site-header .brand { font-size: 15px; gap: 8px; } .site-header .brand svg { width: 26px; height: 26px; } }
 .nav-links { display: flex; gap: 2px; margin: 0 auto; padding: 0; list-style: none; }
 .nav-links a {
   display: block; padding: 8px 12px; border-radius: 999px;
@@ -809,10 +813,10 @@ kbd.key {
 }
 
 
-/* ---- MC Close additions, in the same language ---------------------------- */
+/* ---- Mission Control Fixed additions, in the same language ---------------------------- */
 
 /* The desk inside the playground: a few windows that spread out into Mission
-   Control, each with its own controls lit up by MC Close. */
+   Control, each with its own controls lit up by Mission Control Fixed. */
 .scene-left { display: grid; gap: 18px; min-width: 0; align-self: stretch; padding-top: 54px; }
 .desk { position: relative; height: 292px; border-radius: 18px; }
 .desk::before {
@@ -843,7 +847,7 @@ kbd.key {
 .dwin.mini { opacity: 0; transform: translateY(80%) scale(0.2); pointer-events: none; }
 .dwin.zoomed { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; z-index: 5; }
 
-/* Window controls: the window's own, lit up by MC Close in Mission Control. */
+/* Window controls: the window's own, lit up by Mission Control Fixed in Mission Control. */
 .wl { display: flex; gap: 6px; flex: none; }
 .wl button { width: 11px; height: 11px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center;
   background: var(--tl-red); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18); cursor: default; }
@@ -928,13 +932,13 @@ kbd.key {
 <header class="site-header">
   <div class="wrap">
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="#top" aria-label="MC Close home">
+      <a class="brand" href="#top" aria-label="Mission Control Fixed home">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect width="32" height="32" rx="9" fill="#0A7AFF"/>
           <rect x="7" y="9" width="18" height="14" rx="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
           <path d="M13.2 13.2l5.6 5.6M18.8 13.2l-5.6 5.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
-        MC Close
+        Mission Control Fixed
       </a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#features">Features</a></li>
@@ -966,7 +970,7 @@ kbd.key {
     <div class="hero-grid">
       <h1>Close windows from Mission Control.</h1>
       <div class="hero-side">
-        <p class="lead">MC Close puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under your pointer. It sits in your menu bar and stays out of the way.</p>
+        <p class="lead">Mission Control Fixed puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under your pointer. On macOS 27 you can name your desktops too: click “Desktop 1” and type.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#get-started" data-route="oneline">
             <svg class="ico" style="font-size:19px"><use href="#i-download"/></svg>
@@ -981,10 +985,10 @@ kbd.key {
       </div>
     </div>
 
-    <figure class="scene" id="playground" aria-label="Try it: a working copy of MC Close, its menu and its log">
+    <figure class="scene" id="playground" aria-label="Try it: a working copy of Mission Control Fixed, its menu and its log">
       <div class="menubar">
         <div class="left"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span></div>
-        <button class="mb-icon" id="pg-icon" type="button" aria-expanded="true" aria-controls="pg-menu" aria-label="MC Close menu">
+        <button class="mb-icon" id="pg-icon" type="button" aria-expanded="true" aria-controls="pg-menu" aria-label="Mission Control Fixed menu">
           <svg class="ico"><use href="#i-mc"/></svg>
         </button>
         <span class="battery" aria-hidden="true"></span>
@@ -995,7 +999,7 @@ kbd.key {
           <button class="chip" type="button" id="pg-mc"><svg class="ico"><use href="#i-mc-open"/></svg><span>Open Mission Control</span></button>
           <button class="chip" type="button" id="pg-reset"><svg class="ico"><use href="#i-sync"/></svg>Reset demo</button>
         </div>
-        <button class="btn btn-blue btn-small relaunch" id="pg-relaunch" type="button" hidden>Open MC Close</button>
+        <button class="btn btn-blue btn-small relaunch" id="pg-relaunch" type="button" hidden>Open Mission Control Fixed</button>
         <div class="scene-left">
           <div class="desk live" id="desk" aria-label="Windows on the desktop"></div>
           <div class="logwin" id="pg-logwin">
@@ -1006,8 +1010,8 @@ kbd.key {
             <div class="log" id="pg-log" role="log" aria-live="polite"></div>
           </div>
         </div>
-        <div class="menu" id="pg-menu" role="menu" aria-label="MC Close">
-          <div class="menu-item head"><span class="dot" id="pg-dot" aria-hidden="true"></span><span id="pg-head">MC Close is on</span></div>
+        <div class="menu" id="pg-menu" role="menu" aria-label="Mission Control Fixed">
+          <div class="menu-item head"><span class="dot" id="pg-dot" aria-hidden="true"></span><span id="pg-head">Mission Control Fixed is on</span></div>
           <div class="menu-item dim">In Mission Control, point at a window, then use its buttons or:</div>
           <div class="menu-item dim">⌘W close · ⌘M minimize · ⌃⌘F full screen · ⌥⌘F zoom · ⌘H hide app · ⌘Q quit app</div>
           <div class="menu-sep"></div>
@@ -1018,11 +1022,11 @@ kbd.key {
           <button class="menu-item" type="button" role="menuitem" data-action="update">Check for Updates</button>
           <button class="menu-item" type="button" role="menuitem" data-action="setup">Set Up…</button>
           <div class="menu-sep"></div>
-          <div class="menu-item dim">Version 1.5.1</div>
-          <button class="menu-item" type="button" role="menuitem" data-action="quit">Quit MC Close <kbd>⌘Q</kbd></button>
+          <div class="menu-item dim">Version 2.0.0</div>
+          <button class="menu-item" type="button" role="menuitem" data-action="quit">Quit Mission Control Fixed <kbd>⌘Q</kbd></button>
         </div>
-        <div class="settings-win" id="pg-settings" role="dialog" aria-label="MC Close Settings" hidden>
-          <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>MC Close Settings</div>
+        <div class="settings-win" id="pg-settings" role="dialog" aria-label="Mission Control Fixed Settings" hidden>
+          <div class="winbar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>Mission Control Fixed Settings</div>
           <form class="settings-body" id="pg-settings-form">
             <div class="field"><label for="pg-theme">Button colours</label>
               <select id="pg-theme"><option value="multicolor">Multicolor</option><option value="graphite">Graphite</option><option value="blue">Blue</option><option value="pink">Pink</option><option value="orange">Orange</option></select></div>
@@ -1045,7 +1049,7 @@ kbd.key {
     <div class="wrap">
       <div class="chapter-head">
         <h2 class="h2">What happens when you click a button</h2>
-        <p class="lead">Pick a case and run it. Each step shows what MC Close sees in Mission Control and what it does about it.</p>
+        <p class="lead">Pick a case and run it. Each step shows what Mission Control Fixed sees in Mission Control and what it does about it.</p>
       </div>
       <div class="seg-scroll">
         <div class="segmented" id="scenario-tabs" role="tablist" aria-label="Case">
@@ -1085,7 +1089,7 @@ kbd.key {
             <div class="dbar"><span class="wl" id="yr-row"></span><span class="t">Weekly report</span></div>
             <div class="pbody"><i></i><i></i></div>
           </div>
-          <p class="timeline-caption">How a window looks in Mission Control: MC Close draws over its own controls, at the same size.</p>
+          <p class="timeline-caption">How a window looks in Mission Control: Mission Control Fixed draws over its own controls, at the same size.</p>
         </div>
         <div style="display:grid;gap:18px;align-content:start;min-width:0">
           <dl class="stats" id="yr-stats"></dl>
@@ -1098,11 +1102,11 @@ kbd.key {
   <!-- Permission -->
   <section class="section reveal">
     <div class="wrap split">
-      <div class="keychain" aria-label="MC Close under Privacy and Security, Accessibility">
+      <div class="keychain" aria-label="Mission Control Fixed under Privacy and Security, Accessibility">
         <div class="keychain-top">
           <span class="key-badge"><svg class="ico"><use href="#i-hand"/></svg></span>
-          <div><strong>MC Close</strong><span>Privacy &amp; Security ▸ Accessibility</span></div>
-          <button class="switch" type="button" role="switch" aria-checked="true" id="pm-switch" aria-label="Allow MC Close" style="margin-left:auto"></button>
+          <div><strong>Mission Control Fixed</strong><span>Privacy &amp; Security ▸ Accessibility</span></div>
+          <button class="switch" type="button" role="switch" aria-checked="true" id="pm-switch" aria-label="Allow Mission Control Fixed" style="margin-left:auto"></button>
         </div>
         <dl class="kv">
           <dt>Lets it</dt><dd class="plain">See Mission Control's windows and press their own buttons</dd>
@@ -1113,7 +1117,7 @@ kbd.key {
       </div>
       <div class="split-text">
         <h2 class="h2">It asks for one permission</h2>
-        <p class="lead">Accessibility lets MC Close see the windows in Mission Control and press their own buttons, the same ones you'd click.</p>
+        <p class="lead">Accessibility lets Mission Control Fixed see the windows in Mission Control and press their own buttons, the same ones you'd click.</p>
         <ul>
           <li>It listens to the keyboard and mouse only while Mission Control is open.</li>
           <li>It matches each thumbnail to exactly one window, or does nothing.</li>
@@ -1134,7 +1138,7 @@ kbd.key {
         <div class="legend" id="legend" role="group" aria-label="Icon states">
           <button type="button" aria-pressed="true" data-state="on"><span class="glyph"><svg class="ico"><use href="#i-mc"/></svg></span><span><strong>Ready</strong><small>Waiting for you to open Mission Control.</small></span></button>
           <button type="button" aria-pressed="false" data-state="mc"><span class="glyph"><svg class="ico"><use href="#i-mc"/></svg></span><span><strong>Mission Control is open</strong><small>Buttons are on your windows and the shortcuts work.</small></span></button>
-          <button type="button" aria-pressed="false" data-state="perm"><span class="glyph"><svg class="ico"><use href="#i-alert"/></svg></span><span><strong>Needs permission</strong><small>Switch MC Close on under Accessibility.</small></span></button>
+          <button type="button" aria-pressed="false" data-state="perm"><span class="glyph"><svg class="ico"><use href="#i-alert"/></svg></span><span><strong>Needs permission</strong><small>Switch Mission Control Fixed on under Accessibility.</small></span></button>
           <button type="button" aria-pressed="false" data-state="update"><span class="glyph"><svg class="ico"><use href="#i-update"/></svg></span><span><strong>An update is ready</strong><small>The menu offers it. One click installs it.</small></span></button>
         </div>
         <div class="mini-screen" aria-live="polite">
@@ -1174,7 +1178,7 @@ kbd.key {
   <section class="section reveal" id="privacy">
     <div class="wrap split">
       <div class="privacy-figure">
-        <svg class="privacy-diagram" viewBox="0 0 520 380" role="group" aria-label="Where MC Close connects. Select a box to learn more.">
+        <svg class="privacy-diagram" viewBox="0 0 520 380" role="group" aria-label="Where Mission Control Fixed connects. Select a box to learn more.">
           <circle class="ring" cx="260" cy="190" r="70"/>
           <circle class="ring" cx="260" cy="190" r="100" style="stroke:rgba(10,122,255,0.08)"/>
           <line class="link-ok" x1="260" y1="150" x2="260" y2="70"/>
@@ -1221,7 +1225,7 @@ kbd.key {
           <rect x="20" y="26" width="56" height="44" rx="10" fill="none" stroke="#FFFFFF" stroke-width="6"/>
           <path d="M39 39l18 18M57 39L39 57" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
         </svg>
-        <h2 class="h2">Get MC Close</h2>
+        <h2 class="h2">Get Mission Control Fixed</h2>
         <p class="lead">For Macs running macOS 13 (Ventura) or later, including macOS 27.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#get-started" data-route="oneline">
@@ -1247,19 +1251,27 @@ kbd.key {
       <div class="faq-list">
         <details name="faq" open>
           <summary>Can I close windows from Mission Control on a Mac?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>Not with macOS alone: Mission Control has no close buttons. MC Close puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under your pointer.</p>
+          <p>Not with macOS alone: Mission Control has no close buttons. Mission Control Fixed puts each window's own close, minimize, full-screen and zoom buttons on it in Mission Control, and makes ⌘W close the window under your pointer.</p>
         </details>
         <details name="faq">
-          <summary>Is MC Close made by Apple?<svg class="ico"><use href="#i-plus"/></svg></summary>
+          <summary>Can I rename desktops (Spaces) on a Mac?<svg class="ico"><use href="#i-plus"/></svg></summary>
+          <p>Not with macOS alone: they're always “Desktop 1”, “Desktop 2” and so on. With Mission Control Fixed on macOS 27, move the pointer to the top of Mission Control, click a desktop's name and type. The menu bar shows the name of the desktop you're on.</p>
+        </details>
+        <details name="faq">
+          <summary>What happened to MC Close?<svg class="ico"><use href="#i-plus"/></svg></summary>
+          <p>It's the same app: from version 2.0.0 MC Close is called Mission Control Fixed. Updating replaces it and keeps your settings and permission.</p>
+        </details>
+        <details name="faq">
+          <summary>Is Mission Control Fixed made by Apple?<svg class="ico"><use href="#i-plus"/></svg></summary>
           <p>No. It's an independent, open-source app under the MIT licence. The code is <a href="https://github.com/anujbajaj4/fixing_macos" target="_blank" rel="noopener">on GitHub</a>.</p>
         </details>
         <details name="faq">
           <summary>Does it work on macOS 27?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>Yes. It works on macOS 13 Ventura or later, including macOS 27, where Apple moved Mission Control into a part of macOS called WindowManager. MC Close looks in both places, on Apple silicon and Intel Macs.</p>
+          <p>Yes. It works on macOS 13 Ventura or later, including macOS 27, where Apple moved Mission Control into a part of macOS called WindowManager. Mission Control Fixed looks in both places, on Apple silicon and Intel Macs.</p>
         </details>
         <details name="faq">
           <summary>Why does it need Accessibility permission?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>macOS only lets an app see the windows in Mission Control and press another window's buttons if you allow it under Privacy &amp; Security ▸ Accessibility. MC Close uses it for exactly that and nothing else.</p>
+          <p>macOS only lets an app see the windows in Mission Control and press another window's buttons if you allow it under Privacy &amp; Security ▸ Accessibility. Mission Control Fixed uses it for exactly that and nothing else.</p>
         </details>
         <details name="faq">
           <summary>Does it slow down my Mac or my typing?<svg class="ico"><use href="#i-plus"/></svg></summary>
@@ -1279,15 +1291,15 @@ kbd.key {
         </details>
         <details name="faq">
           <summary>A window has no buttons. Why?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>MC Close only adds buttons when it's sure which real window a thumbnail shows, and only to windows with a close button of their own. If two windows could match, or it's a floating video or panel, it leaves it alone rather than risk the wrong one. The log explains each window.</p>
+          <p>Mission Control Fixed only adds buttons when it's sure which real window a thumbnail shows, and only to windows with a close button of their own. If two windows could match, or it's a floating video or panel, it leaves it alone rather than risk the wrong one. The log explains each window.</p>
         </details>
         <details name="faq">
           <summary>I can't find the icon. Where is it?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>At the top right of the screen, in the menu bar, next to the clock. On a MacBook with a notch, icons that don't fit are hidden behind it: quit an app with a menu-bar icon and it shows up. It works either way.</p>
+          <p>At the top right of the screen, in the menu bar, next to the clock. On macOS 27 it's your desktop's name instead of an icon. On a MacBook with a notch, icons that don't fit are hidden behind it: quit an app with a menu-bar icon and it shows up. It works either way.</p>
         </details>
         <details name="faq">
           <summary>How do I remove it?<svg class="ico"><use href="#i-plus"/></svg></summary>
-          <p>Quit it from its menu and drag MC Close from Applications to the Trash. To remove its Accessibility entry too, run <code>tccutil reset Accessibility io.github.anujbajaj4.MCClose</code>.</p>
+          <p>Quit it from its menu and drag Mission Control Fixed from Applications to the Trash. To remove its Accessibility entry too, run <code>tccutil reset Accessibility io.github.anujbajaj4.MCClose</code>.</p>
         </details>
       </div>
     </div>
@@ -1303,7 +1315,7 @@ kbd.key {
           <rect x="7" y="9" width="18" height="14" rx="3.2" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
           <path d="M13.2 13.2l5.6 5.6M18.8 13.2l-5.6 5.6" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
-        MC Close
+        Mission Control Fixed
       </a>
       <ul class="footer-links">
         <li><a href="https://github.com/anujbajaj4/fixing_macos" target="_blank" rel="noopener">GitHub</a></li>
@@ -1312,7 +1324,7 @@ kbd.key {
         <li><a href="https://github.com/anujbajaj4/fixing_macos/blob/claude/beautiful-goodall-cq50cw/LICENSE" target="_blank" rel="noopener">MIT license</a></li>
       </ul>
     </div>
-    <p class="credit">MC Close isn't affiliated with Apple. Mac, macOS and Mission Control are trademarks of Apple Inc.</p>
+    <p class="credit">Mission Control Fixed isn't affiliated with Apple. Mac, macOS and Mission Control are trademarks of Apple Inc.</p>
   </div>
 </footer>
 
@@ -1474,7 +1486,7 @@ kbd.key {
   function render() {
     pg.icon.classList.toggle("gone", state.quit);
     pg.relaunch.hidden = !state.quit;
-    pg.head.textContent = state.mc ? "Mission Control is open" : "MC Close is on";
+    pg.head.textContent = state.mc ? "Mission Control is open" : "Mission Control Fixed is on";
     pg.dot.className = "dot" + (state.mc ? " busy" : "");
     pg.desk.classList.toggle("mc", state.mc);
     pg.desk.classList.toggle("live", !state.quit);
@@ -1529,15 +1541,15 @@ kbd.key {
     settings: function () { $("pg-theme").value = state.theme; pg.settings.hidden = false; setTimeout(function () { $("pg-theme").focus(); }, 50); },
     log: function () { pg.logwin.classList.add("flash"); later(900, function () { pg.logwin.classList.remove("flash"); }); },
     diagnose: function () {
-      addLog("diagnose: started (MC Close 1.5.1, 1 display)");
+      addLog("diagnose: started (Mission Control Fixed 2.0.0, 1 display)");
       later(600, function () { addLog("diagnose: Mission Control " + (state.mc ? "open, " + live() + " windows" : "closed"), state.mc ? "ok" : ""); });
       later(1100, function () { addLog("diagnose: finished"); });
     },
-    update: function () { addLog("update check: 1.5.1 is the latest version", "ok"); showToast("MC Close is up to date"); },
+    update: function () { addLog("update check: 2.0.0 is the latest version", "ok"); showToast("Mission Control Fixed is up to date"); },
     setup: function () { addLog("Set Up: Accessibility is on; you're all set", "ok"); showToast("You're all set"); },
     quit: function () {
       setMenu(false); state.quit = true;
-      if (state.mc) addLog("MC Close quit: Mission Control has no buttons now", "bad");
+      if (state.mc) addLog("Mission Control Fixed quit: Mission Control has no buttons now", "bad");
       render();
     }
   };
@@ -1548,7 +1560,7 @@ kbd.key {
   });
   pg.icon.addEventListener("click", function () { setMenu(pg.menu.classList.contains("closed")); });
   pg.relaunch.addEventListener("click", function () {
-    state.quit = false; addLog("MC Close 1.5.1 launched; Accessibility granted"); render(); setMenu(true); bump();
+    state.quit = false; addLog("Mission Control Fixed 2.0.0 launched; Accessibility granted"); render(); setMenu(true); bump();
   });
   pg.mcChip.addEventListener("click", function () { setMC(!state.mc); });
   $("pg-settings-cancel").addEventListener("click", function () { pg.settings.hidden = true; });
@@ -1566,7 +1578,7 @@ kbd.key {
     state = { mc: false, quit: false, theme: "multicolor" };
     pg.log.textContent = ""; pg.settings.hidden = true;
     buildDesk();
-    addLog("MC Close 1.5.1 launched on macOS 27; Accessibility granted");
+    addLog("Mission Control Fixed 2.0.0 launched on macOS 27; Accessibility granted");
     addLog("event tap started (active only while Mission Control is open)");
     addLog("Ready. Open Mission Control to try the buttons.", "ok");
     setMenu(true); render();
@@ -1580,16 +1592,16 @@ kbd.key {
   var SCENARIOS = {
     normal: {
       steps: [
-        { t: "Notice", c: "Dock → Mission Control opened", p: "You open Mission Control, and MC Close starts listening.", s: "ok", b: "Open" },
+        { t: "Notice", c: "Dock → Mission Control opened", p: "You open Mission Control, and Mission Control Fixed starts listening.", s: "ok", b: "Open" },
         { t: "Find", c: "Thumbnail: Notes · 383 × 255", p: "It reads where each window's thumbnail is and what it's called.", s: "ok", b: "Found" },
         { t: "Match", c: "1 window named Notes · same shape", p: "Exactly one real window fits, so its buttons go on.", s: "ok", b: "Matched" },
-        { t: "Press", c: "Notes › close button → pressed", p: "You click red. MC Close presses the window's own close button.", s: "ok", b: "Closed" }
+        { t: "Press", c: "Notes › close button → pressed", p: "You click red. Mission Control Fixed presses the window's own close button.", s: "ok", b: "Closed" }
       ],
       result: ["ok", "Notes closed; Mission Control stays open"]
     },
     m27: {
       steps: [
-        { t: "Notice", c: "WindowManager › mc.display", p: "On macOS 27 Mission Control moved out of the Dock. MC Close looks there too.", s: "ok", b: "Open" },
+        { t: "Notice", c: "WindowManager › mc.display", p: "On macOS 27 Mission Control moved out of the Dock. Mission Control Fixed looks there too.", s: "ok", b: "Open" },
         { t: "Find", c: "com.apple.Notes.space.1", p: "Each thumbnail names its app, so only Notes' windows are considered.", s: "ok", b: "Notes" },
         { t: "Match", c: "1 window named Notes · same shape", p: "Titles are compared loosely; the window's shape confirms it.", s: "ok", b: "Matched" },
         { t: "Press", c: "Notes › close button → pressed", p: "The right window closes, the same as on earlier versions.", s: "ok", b: "Closed" }
@@ -1609,7 +1621,7 @@ kbd.key {
       steps: [
         { t: "Notice", c: "WindowManager › mc.display", p: "You open Mission Control during a video call.", s: "ok", b: "Open" },
         { t: "Find", c: "Thumbnail: 240 × 135", p: "The call's floating video tile shows up as its own small window.", s: "ok", b: "Found" },
-        { t: "Match", c: "window has no close button", p: "There's nothing on it for MC Close to press.", s: "fail", b: "No controls" },
+        { t: "Match", c: "window has no close button", p: "There's nothing on it for Mission Control Fixed to press.", s: "fail", b: "No controls" },
         { t: "Buttons", c: "(none drawn)", p: "So it gets no buttons, and nothing floats over your windows.", s: "skip", b: "Skipped" }
       ],
       result: ["bad", "No buttons on a window that has none"]
@@ -1692,17 +1704,17 @@ kbd.key {
   $("pm-switch").addEventListener("click", function () {
     var on = this.getAttribute("aria-checked") !== "true";
     this.setAttribute("aria-checked", String(on));
-    $("pm-keys").textContent = on ? "Only while Mission Control is open" : "Never: MC Close is off until you switch it on";
+    $("pm-keys").textContent = on ? "Only while Mission Control is open" : "Never: Mission Control Fixed is off until you switch it on";
   });
 
   /* Icon legend ------------------------------------------------------------ */
   var HINT = '<div class="menu-item dim">In Mission Control, point at a window, then use its buttons or:</div>';
   var TAIL = '<div class="menu-sep"></div><div class="menu-item">Open Log</div><div class="menu-item">Diagnose Mission Control…</div><div class="menu-item">Check for Updates</div>';
   var LEGEND = {
-    on: { g: "i-mc", html: '<div class="menu-item head"><span class="dot"></span>MC Close is on</div>' + HINT + '<div class="menu-sep"></div><div class="menu-item">Settings…</div>' + TAIL },
+    on: { g: "i-mc", html: '<div class="menu-item head"><span class="dot"></span>Mission Control Fixed is on</div>' + HINT + '<div class="menu-sep"></div><div class="menu-item">Settings…</div>' + TAIL },
     mc: { g: "i-mc", html: '<div class="menu-item head"><span class="dot busy"></span>Mission Control is open</div>' + HINT + '<div class="menu-sep"></div><div class="menu-item">Settings…</div>' + TAIL },
     perm: { g: "i-alert", html: '<div class="menu-item head"><span class="dot warn"></span>Needs Accessibility permission</div>' + HINT + '<div class="menu-sep"></div><div class="menu-item" style="background:var(--blue);color:#fff">Set Up…</div><div class="menu-item">Settings…</div>' + TAIL },
-    update: { g: "i-update", html: '<div class="menu-item head"><span class="dot"></span>MC Close is on</div>' + HINT + '<div class="menu-item" style="background:var(--blue);color:#fff">Update to 1.5.1…</div><div class="menu-sep"></div><div class="menu-item">Settings…</div>' + TAIL }
+    update: { g: "i-update", html: '<div class="menu-item head"><span class="dot"></span>Mission Control Fixed is on</div>' + HINT + '<div class="menu-item" style="background:var(--blue);color:#fff">Update to 2.0.0…</div><div class="menu-sep"></div><div class="menu-item">Settings…</div>' + TAIL }
   };
   var legendButtons = Array.prototype.slice.call(document.querySelectorAll("#legend button"));
   function showLegend(button) {
@@ -1724,39 +1736,39 @@ kbd.key {
   function cap(n, html) { return '<figcaption><span class="n">' + n + '</span><span>' + html + '</span></figcaption>'; }
   function bar(title) { return '<div class="mac-bar"><i></i><i></i><i></i>' + title + '</div>'; }
   var ACCESS =
-    '<figure><div class="vis-stage"><div class="mac-win">' + bar("Welcome to MC Close") +
+    '<figure><div class="vis-stage"><div class="mac-win">' + bar("Welcome to Mission Control Fixed") +
       '<div class="mac-body form-mock"><strong style="font-size:12.5px">Control windows from Mission Control</strong>' +
-      '<div class="steps-mock"><span><svg class="ico"><use href="#i-check"/></svg>Allow Accessibility</span><span><svg class="ico"><use href="#i-check"/></svg>Start MC Close when I log in</span></div>' +
+      '<div class="steps-mock"><span><svg class="ico"><use href="#i-check"/></svg>Allow Accessibility</span><span><svg class="ico"><use href="#i-check"/></svg>Start Mission Control Fixed when I log in</span></div>' +
       '<span class="mock-btn blue hl">Open Accessibility Settings</span></div>' +
-    '</div></div>' + cap(1, "MC Close opens this window. Click <b>Open Accessibility Settings</b>.") + '</figure>' +
+    '</div></div>' + cap(1, "Mission Control Fixed opens this window. Click <b>Open Accessibility Settings</b>.") + '</figure>' +
     '<figure><div class="vis-stage"><div class="mac-win">' + bar("Privacy &amp; Security") +
       '<div class="settings-mock"><div class="side"><span>General</span><span>Appearance</span><span class="on">Privacy &amp; Security</span><span>Desktop &amp; Dock</span></div>' +
-      '<div class="main"><strong>Accessibility</strong><p>Allow the apps below to control your computer.</p><span class="mock-btn hl" style="display:flex;gap:8px;align-items:center">MC Close <span style="width:22px;height:13px;border-radius:7px;background:#34C759;display:inline-block"></span></span></div></div>' +
-    '</div></div>' + cap(2, "Switch <b>MC Close</b> on. The welcome window ticks the step by itself.") + '</figure>';
+      '<div class="main"><strong>Accessibility</strong><p>Allow the apps below to control your computer.</p><span class="mock-btn hl" style="display:flex;gap:8px;align-items:center">Mission Control Fixed <span style="width:22px;height:13px;border-radius:7px;background:#34C759;display:inline-block"></span></span></div></div>' +
+    '</div></div>' + cap(2, "Switch <b>Mission Control Fixed</b> on. The welcome window ticks the step by itself.") + '</figure>';
   var VISUALS = {
     terminal:
       '<figure><div class="vis-stage"><div class="mac-win">' + bar("Terminal") +
         '<div class="term-mock"><span><span class="p">~ %</span> curl -fsSL https://github.com/anujbajaj4/fixing_macos/releases/latest/download/install.sh | bash</span>' +
-        '<span>Downloading MC Close…</span><span class="ok">Installed MC Close 1.5.1 in /Applications.</span></div>' +
+        '<span>Downloading Mission Control Fixed…</span><span class="ok">Installed Mission Control Fixed 2.0.0 in /Applications.</span></div>' +
       '</div></div>' + cap(1, "Paste with <b>⌘V</b> and press <b>Return</b>. It takes a few seconds.") + '</figure>',
     access: ACCESS,
     dmg:
       '<figure><div class="vis-stage"><div class="mac-win">' + bar("Downloads") +
         '<div class="mac-body"><div class="list-head">Today</div><div class="file-row hl">' + DISK + 'MCClose.dmg<small>620 KB</small></div></div>' +
       '</div></div>' + cap(1, "<b>Open MCClose.dmg</b> from your Downloads.") + '</figure>' +
-      '<figure><div class="vis-stage"><div class="mac-win">' + bar("MC Close 1.5.1") +
-        '<div class="dmg-body"><div class="dmg-item">' + APP_TILE + 'MC Close</div>' +
+      '<figure><div class="vis-stage"><div class="mac-win">' + bar("Mission Control Fixed 2.0.0") +
+        '<div class="dmg-body"><div class="dmg-item">' + APP_TILE + 'Mission Control Fixed</div>' +
         '<svg class="dmg-arrow" viewBox="0 0 70 34" aria-hidden="true"><path d="M4 26C20 4 46 4 62 22" fill="none" stroke="#0A7AFF" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M54 21l9 2-2-9" fill="none" stroke="#0A7AFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
         '<div class="dmg-item hl">' + FOLDER + 'Applications</div></div>' +
-      '</div></div>' + cap(2, "<b>Drag MC Close onto Applications.</b> Then you can eject the disk.") + '</figure>',
+      '</div></div>' + cap(2, "<b>Drag Mission Control Fixed onto Applications.</b> Then you can eject the disk.") + '</figure>',
     gatekeeper:
       '<figure><div class="vis-stage"><div class="dialog">' + SHIELD +
-        '<strong>“MC Close” Not Opened</strong><p>Apple could not verify “MC Close” is free of malware that may harm your Mac or compromise your privacy.</p>' +
+        '<strong>“Mission Control Fixed” Not Opened</strong><p>Apple could not verify “Mission Control Fixed” is free of malware that may harm your Mac or compromise your privacy.</p>' +
         '<span class="pill no">Move to Trash</span><span class="pill hl">Done</span>' +
       '</div></div>' + cap(1, "Open the app from Applications. When this appears, click <b>Done</b>, not Move to Trash.") + '</figure>' +
       '<figure><div class="vis-stage"><div class="mac-win">' + bar("Privacy &amp; Security") +
         '<div class="settings-mock"><div class="side"><span>General</span><span>Appearance</span><span class="on">Privacy &amp; Security</span><span>Desktop &amp; Dock</span></div>' +
-        '<div class="main"><strong>Security</strong><p>“MC Close” was blocked to protect your Mac.</p><span class="mock-btn hl">Open Anyway</span></div></div>' +
+        '<div class="main"><strong>Security</strong><p>“Mission Control Fixed” was blocked to protect your Mac.</p><span class="mock-btn hl">Open Anyway</span></div></div>' +
       '</div></div>' + cap(2, "Open <b>System Settings ▸ Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.") + '</figure>'
   };
 
@@ -1765,13 +1777,13 @@ kbd.key {
   var SETUP = {
     oneline: [
       { t: "Open Terminal", p: "Press ⌘ Space, type Terminal and press Return.", note: "⌘ Space, then “Terminal”" },
-      { t: "Paste this command", p: "It downloads MC Close into Applications and opens it. Installed this way, macOS shows no security warning.", c: INSTALL, s: "curl -fsSL …/install.sh | bash", visual: "terminal" },
-      { t: "Allow Accessibility", p: "MC Close opens its welcome window. Switch it on under Accessibility, then open Mission Control. No window? Click the icon in the menu bar and choose Set Up….", note: "In the welcome window", visual: "access" }
+      { t: "Paste this command", p: "It downloads Mission Control Fixed into Applications and opens it. Installed this way, macOS shows no security warning.", c: INSTALL, s: "curl -fsSL …/install.sh | bash", visual: "terminal" },
+      { t: "Allow Accessibility", p: "Mission Control Fixed opens its welcome window. Switch it on under Accessibility, then open Mission Control. No window? Click the icon in the menu bar and choose Set Up….", note: "In the welcome window", visual: "access" }
     ],
     app: [
-      { t: "Download the app", p: "Open MCClose.dmg and drag MC Close onto Applications.", href: "https://github.com/anujbajaj4/fixing_macos/releases/latest/download/MCClose.dmg", s: "MCClose.dmg", visual: "dmg" },
+      { t: "Download the app", p: "Open MCClose.dmg and drag Mission Control Fixed onto Applications.", href: "https://github.com/anujbajaj4/fixing_macos/releases/latest/download/MCClose.dmg", s: "MCClose.dmg", visual: "dmg" },
       { t: "Open it once", p: "macOS asks you to confirm an app without a paid Developer ID. In System Settings, go to Privacy & Security and click Open Anyway.", note: "In System Settings", visual: "gatekeeper" },
-      { t: "Allow Accessibility", p: "MC Close opens its welcome window. Switch it on under Accessibility, then open Mission Control.", note: "In the welcome window", visual: "access" }
+      { t: "Allow Accessibility", p: "Mission Control Fixed opens its welcome window. Switch it on under Accessibility, then open Mission Control.", note: "In the welcome window", visual: "access" }
     ]
   };
   var setupList = $("setup"), setupMode = "oneline";
@@ -1832,11 +1844,11 @@ kbd.key {
 
   /* Privacy diagram -------------------------------------------------------- */
   var PRIVACY = {
-    github: "<b>GitHub</b>: once a month MC Close asks where its releases live whether there's a newer version. Nothing about you is sent.",
-    mac: "<b>Your Mac</b>: everything MC Close does happens here. Its settings and its log stay on your Mac.",
+    github: "<b>GitHub</b>: once a month Mission Control Fixed asks where its releases live whether there's a newer version. Nothing about you is sent.",
+    mac: "<b>Your Mac</b>: everything Mission Control Fixed does happens here. Its settings and its log stay on your Mac.",
     servers: "<b>Our servers</b>: there aren't any. Nothing goes through a middleman.",
     analytics: "<b>Analytics</b>: none in the app, and none on this website.",
-    windows: "<b>Window contents</b>: never read. MC Close only needs a window's title, size and where its buttons are."
+    windows: "<b>Window contents</b>: never read. Mission Control Fixed only needs a window's title, size and where its buttons are."
   };
   var pnodes = Array.prototype.slice.call(document.querySelectorAll(".pnode"));
   function showPrivacy(node) { pnodes.forEach(function (n) { n.classList.toggle("on", n === node); }); $("privacy-info").innerHTML = PRIVACY[node.getAttribute("data-info")]; }

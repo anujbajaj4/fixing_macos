@@ -40,7 +40,7 @@ jobs:
       - name: Check the built app
         run: |
           set -euo pipefail
-          app=build/MCClose.app
+          app="build/Mission Control Fixed.app"
           archs=$(lipo -archs "$app/Contents/MacOS/MCClose"); echo "archs: $archs"
           [[ "$archs" == *x86_64* && "$archs" == *arm64* ]] || { echo "not universal"; exit 1; }
           min=$(defaults read "$PWD/$app/Contents/Info" LSMinimumSystemVersion); echo "min macOS: $min"
@@ -61,15 +61,15 @@ jobs:
           set -euo pipefail
           apps="$RUNNER_TEMP/Applications"
           MCCLOSE_DMG_URL="file://$PWD/build/MCClose.dmg" MCCLOSE_APPS_DIR="$apps" MCCLOSE_NO_OPEN=1 /bin/bash < install.sh
-          codesign --verify --deep --strict "$apps/MCClose.app"
-          if xattr -p com.apple.quarantine "$apps/MCClose.app" 2>/dev/null; then echo "quarantine flag left on"; exit 1; fi
+          codesign --verify --deep --strict "$apps/Mission Control Fixed.app"
+          if xattr -p com.apple.quarantine "$apps/Mission Control Fixed.app" 2>/dev/null; then echo "quarantine flag left on"; exit 1; fi
           # second run = upgrade path
           MCCLOSE_DMG_URL="file://$PWD/build/MCClose.dmg" MCCLOSE_APPS_DIR="$apps" MCCLOSE_NO_OPEN=1 /bin/bash < install.sh
 
       - name: Smoke test - launch the app and make sure it stays up
         run: |
           set -uo pipefail
-          app="$RUNNER_TEMP/Applications/MCClose.app"
+          app="$RUNNER_TEMP/Applications/Mission Control Fixed.app"
           rm -f ~/Library/Logs/MCClose.log
           "$app/Contents/MacOS/MCClose" > "$RUNNER_TEMP/stdout.txt" 2>&1 &
           pid=$!
@@ -78,7 +78,7 @@ jobs:
           if kill -0 "$pid" 2>/dev/null; then echo "app is still running after 10s"; else
             echo "app exited early"; cat "$RUNNER_TEMP/stdout.txt"; exit 1; fi
           echo "--- MCClose.log ---"; cat ~/Library/Logs/MCClose.log
-          grep -q "MC Close .* launched on macOS" ~/Library/Logs/MCClose.log
+          grep -q "Mission Control Fixed .* launched on macOS" ~/Library/Logs/MCClose.log
           kill "$pid"
 
       - name: End-to-end - real Mission Control, ⌘W and the ✕ button
@@ -88,7 +88,7 @@ jobs:
           xcrun swiftc Sources/Core/Core.swift Tests/e2e/main.swift -o build/e2e
           # Started from this shell (not with `open`) so it inherits the runner's
           # Accessibility grant; on a real Mac the user grants it in System Settings.
-          "$RUNNER_TEMP/Applications/MCClose.app/Contents/MacOS/MCClose" > "$RUNNER_TEMP/e2e-app.txt" 2>&1 &
+          "$RUNNER_TEMP/Applications/Mission Control Fixed.app/Contents/MacOS/MCClose" > "$RUNNER_TEMP/e2e-app.txt" 2>&1 &
           sleep 3
           tail -5 ~/Library/Logs/MCClose.log
           build/e2e "$RUNNER_TEMP/shots"
@@ -103,7 +103,7 @@ jobs:
           defaults write io.github.anujbajaj4.MCClose ButtonTheme graphite
           defaults write io.github.anujbajaj4.MCClose Buttons -array close minimize fullScreen zoom hideApp quitApp
           mkdir -p "$RUNNER_TEMP/shots-layout"
-          "$RUNNER_TEMP/Applications/MCClose.app/Contents/MacOS/MCClose" > "$RUNNER_TEMP/e2e-app2.txt" 2>&1 &
+          "$RUNNER_TEMP/Applications/Mission Control Fixed.app/Contents/MacOS/MCClose" > "$RUNNER_TEMP/e2e-app2.txt" 2>&1 &
           sleep 3
           EXPECT_THEME=graphite build/e2e "$RUNNER_TEMP/shots-layout"
           status=$?

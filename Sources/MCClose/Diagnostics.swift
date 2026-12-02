@@ -17,7 +17,7 @@ enum Diagnostics {
             and point at a window. Keep Mission Control open for about 15 seconds, \
             until this window comes back saying the diagnosis is recorded.
 
-            MC Close writes what it sees to its log. Window titles are left out.
+            Mission Control Fixed writes what it sees to its log. Window titles are left out.
             """
         alert.addButton(withTitle: "Start")
         alert.addButton(withTitle: "Cancel")
@@ -26,7 +26,7 @@ enum Diagnostics {
 
         isRunning = true
         let os = ProcessInfo.processInfo.operatingSystemVersionString
-        Log.write("diagnose: started (MC Close \(AppState.version), macOS \(os), \(NSScreen.screens.count) display(s): "
+        Log.write("diagnose: started (Mission Control Fixed \(AppState.version), macOS \(os), \(NSScreen.screens.count) display(s): "
                   + NSScreen.screens.map { "\(Int($0.frame.width))x\(Int($0.frame.height))" }.joined(separator: ", ") + ")")
 
         for (i, delay) in [5.0, 8.0, 11.0, 14.0].enumerated() {
@@ -41,7 +41,7 @@ enum Diagnostics {
         let mouse = WindowCloser.mouseLocation()
         let thumbs = WindowCloser.missionControlThumbnails()
         let hit = WindowCloser.thumbnail(at: mouse, in: thumbs)
-        var lines = ["diagnose \(n)/4: Mission Control \(active ? "open" : "closed") according to MC Close"
+        var lines = ["diagnose \(n)/4: Mission Control \(active ? "open" : "closed") according to Mission Control Fixed"
                      + (active ? " (by \(source))" : "")
                      + "; pointer \(Int(mouse.x)),\(Int(mouse.y)); \(thumbs.count) window thumbnails; pointer on "
                      + (hit.map { "one (\(Log.title($0.title)))" } ?? "none")]

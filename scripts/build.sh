@@ -1,6 +1,6 @@
 #!/bin/bash
-# Builds MC Close without Xcode (the Command Line Tools are enough):
-#   scripts/build.sh            -> build/MCClose.app and build/MCClose.dmg (universal, ad-hoc signed)
+# Builds Mission Control Fixed without Xcode (the Command Line Tools are enough):
+#   scripts/build.sh            -> "build/Mission Control Fixed.app" and build/MCClose.dmg (universal, ad-hoc signed)
 #   scripts/build.sh --test     -> also compiles and runs the logic tests first
 # Needs macOS with `xcode-select --install` done.
 set -euo pipefail
@@ -8,11 +8,12 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 cd "$root"
 version=$(tr -d '[:space:]' < VERSION)
-app_name="MCClose"
+app_name="MCClose"                      # executable, bundle ID and .dmg keep the first name, so updates,
+display_name="Mission Control Fixed"    # settings and the Accessibility permission carry over
 bundle_id="io.github.anujbajaj4.MCClose"
 min_macos="13.0"
 build="$root/build"
-app="$build/${app_name}.app"
+app="$build/${display_name}.app"
 
 [ "$(uname -s)" = Darwin ] || { echo "This builds a Mac app, so it has to run on a Mac." >&2; exit 1; }
 sdk=$(xcrun --sdk macosx --show-sdk-path)
@@ -24,7 +25,7 @@ if [ "${1:-}" = "--test" ]; then
     "$build/core-tests"
 fi
 
-echo "==> Compiling MC Close ${version} (arm64 + x86_64, macOS ${min_macos}+)"
+echo "==> Compiling ${display_name} ${version} (arm64 + x86_64, macOS ${min_macos}+)"
 rm -rf "$app" "$build/arm64" "$build/x86_64"
 for arch in arm64 x86_64; do
     mkdir -p "$build/$arch"
@@ -51,8 +52,8 @@ cat > "$app/Contents/Info.plist" <<EOF
     <key>CFBundleExecutable</key><string>${app_name}</string>
     <key>CFBundleIdentifier</key><string>${bundle_id}</string>
     <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-    <key>CFBundleName</key><string>MC Close</string>
-    <key>CFBundleDisplayName</key><string>MC Close</string>
+    <key>CFBundleName</key><string>${display_name}</string>
+    <key>CFBundleDisplayName</key><string>${display_name}</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>${version}</string>
     <key>CFBundleVersion</key><string>${version}</string>
@@ -60,7 +61,7 @@ cat > "$app/Contents/Info.plist" <<EOF
     <key>LSMinimumSystemVersion</key><string>${min_macos}</string>
     <key>LSUIElement</key><true/>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSHumanReadableCopyright</key><string>MC Close. Free and open source.</string>
+    <key>NSHumanReadableCopyright</key><string>${display_name}. Free and open source.</string>
 </dict>
 </plist>
 EOF
@@ -82,9 +83,9 @@ echo "==> Disk image"
 stage="$build/dmg"
 rm -rf "$stage" "$build/${app_name}.dmg"
 mkdir -p "$stage"
-ditto "$app" "$stage/${app_name}.app"
+ditto "$app" "$stage/${display_name}.app"
 ln -s /Applications "$stage/Applications"
-hdiutil create -quiet -volname "MC Close ${version}" -srcfolder "$stage" -fs HFS+ -format UDZO \
+hdiutil create -quiet -volname "${display_name} ${version}" -srcfolder "$stage" -fs HFS+ -format UDZO \
     "$build/${app_name}.dmg"
 rm -rf "$stage"
 echo "Built $app"

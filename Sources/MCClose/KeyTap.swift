@@ -6,6 +6,7 @@ import Cocoa
 /// - A click on one of the window buttons. Mission Control takes clicks for itself even
 ///   when our buttons are drawn on top (seen on macOS 15), so the click is caught here,
 ///   before Mission Control sees it.
+/// - While a desktop's name is being edited, key presses go to the name (and nowhere else).
 /// Outside Mission Control every key and click passes through untouched.
 final class KeyTap {
     /// True while Mission Control is open.
@@ -22,12 +23,17 @@ final class KeyTap {
     /// Called on the main thread when a window button is clicked.
     var onButton: (WindowAction) -> Void = { _ in }
 
+    /// Is a desktop's name being edited?
+    var isTyping: () -> Bool = { false }
+    /// Called on the main thread for each key press that belongs to the name.
+    var onType: (NSEvent, TypingKey) -> Void = { _, _ in }
+
     fileprivate var tap: CFMachPort?
     fileprivate var swallowMouseUp = false
     fileprivate var loggedLostPermission = false
     fileprivate var disabledCount = 0
     /// The tap is only switched on while Mission Control is open, so the rest of the time
-    /// MC Close is not in the keyboard and mouse path at all. (A stalled tap that is on
+    /// Mission Control Fixed is not in the keyboard and mouse path at all. (A stalled tap that is on
     /// makes every key press and click on the Mac wait for it.)
     fileprivate var wanted = false
     fileprivate var reenables = 0
@@ -71,6 +77,13 @@ final class KeyTap {
                 }
 
             case .keyDown:
+                if me.isActive(), me.isTyping(), let key = NSEvent(cgEvent: event) {
+                    let kind = TypingKey.of(keycode: event.getIntegerValueField(.keyboardEventKeycode),
+                                            flags: event.flags.rawValue, character: key.charactersIgnoringModifiers)
+                    if kind == .pass { break }
+                    if kind != .ignore { DispatchQueue.main.async { me.onType(key, kind) } }
+                    return nil
+                }
                 if me.isActive(),
                    let action = Shortcut.action(keycode: event.getIntegerValueField(.keyboardEventKeycode),
                                                 flags: event.flags.rawValue),
