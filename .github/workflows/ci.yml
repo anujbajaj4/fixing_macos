@@ -13,6 +13,9 @@ jobs:
   linux:
     name: Installer tests and shellcheck (Linux)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: MCClose
     steps:
       - uses: actions/checkout@v4
       - run: shellcheck install.sh scripts/build.sh scripts/ci_signing.sh Tests/install_test.sh
@@ -22,6 +25,9 @@ jobs:
     name: Build, test and smoke-run on macOS
     runs-on: macos-15
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: MCClose
     steps:
       - uses: actions/checkout@v4
 
@@ -118,8 +124,16 @@ jobs:
         with:
           name: MCClose-build
           path: |
-            build/MCClose.dmg
+            MCClose/build/MCClose.dmg
             ${{ runner.temp }}/screen.png
             ${{ runner.temp }}/shots/
             ${{ runner.temp }}/shots-layout/
           if-no-files-found: ignore
+
+  desktopnames:
+    name: DesktopNames compiles
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcrun swiftc -O DesktopNames/main.swift -o "$RUNNER_TEMP/DesktopNames"

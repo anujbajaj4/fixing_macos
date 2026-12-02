@@ -16,6 +16,6 @@ Or download MCClose.dmg from https://github.com/anujbajaj4/fixing_macos/releases
 
 ## Links
 - [Website](https://anujbajaj4.github.io/fixing_macos/)
-- [README](https://github.com/anujbajaj4/fixing_macos#readme): set-up, troubleshooting, building
+- [README](https://github.com/anujbajaj4/fixing_macos/tree/HEAD/MCClose#readme): set-up, troubleshooting, building
 - [Releases](https://github.com/anujbajaj4/fixing_macos/releases)
 - [Questions](https://anujbajaj4.github.io/fixing_macos/#faq)

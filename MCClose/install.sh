@@ -7,7 +7,7 @@
 # GitHub's download server can't be reached, from the GitHub Pages mirror), copies
 # MCClose.app into /Applications (or ~/Applications if that isn't writable),
 # and opens it. No sudo. Read it first:
-#   https://github.com/anujbajaj4/fixing_macos (install.sh)
+#   https://github.com/anujbajaj4/fixing_macos (MCClose/install.sh)
 #
 # Test overrides: MCCLOSE_DMG_URL and MCCLOSE_MIRROR_URL (file:// works),
 #                 MCCLOSE_APPS_DIR, MCCLOSE_NO_OPEN=1

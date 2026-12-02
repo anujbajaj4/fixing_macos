@@ -36,7 +36,7 @@ jobs:
              ([.assets[] | select(.name == "MCClose.dmg") | .download_count] | add // 0),
              ([.assets[] | select(.name == "install.sh") | .download_count] | add // 0)] | @csv' \
             | tr -d '"' | sed "s/^/${today},/" >> downloads.csv
-          python3 ../app/scripts/stats_summary.py downloads.csv > README.md
+          python3 ../app/MCClose/scripts/stats_summary.py downloads.csv > README.md
           cat README.md
           git add downloads.csv README.md
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

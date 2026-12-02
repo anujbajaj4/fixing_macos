@@ -12,6 +12,9 @@ jobs:
   release:
     runs-on: macos-15
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: MCClose
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +48,7 @@ jobs:
           gh release create "v${{ steps.v.outputs.version }}" build/MCClose.dmg install.sh \
             --title "MC Close ${{ steps.v.outputs.version }}" \
             --target "$GITHUB_SHA" \
-            --notes-file .github/release-notes.md
+            --notes-file release-notes.md
 
   # Refresh the GitHub Pages mirror with the new .dmg.
   pages:

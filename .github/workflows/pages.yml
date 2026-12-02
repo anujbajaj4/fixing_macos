@@ -7,7 +7,7 @@ name: Pages
 on:
   push:
     branches: [main, claude/beautiful-goodall-cq50cw]
-    paths: [site/**, install.sh, .github/workflows/pages.yml]
+    paths: [MCClose/site/**, MCClose/install.sh, .github/workflows/pages.yml]
   workflow_dispatch:
   workflow_call:
 
@@ -35,8 +35,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp -R site/. _site/
-          cp install.sh _site/install.sh
+          cp -R MCClose/site/. _site/
+          cp MCClose/install.sh _site/install.sh
           gh release download --repo "$GITHUB_REPOSITORY" --pattern MCClose.dmg --dir _site
           ls -la _site
       - uses: actions/upload-pages-artifact@v4
