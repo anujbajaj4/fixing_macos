@@ -1,15 +1,15 @@
 # MC Close downloads
 
-Updated 2026-12-01 (UTC), recorded once a day by `.github/workflows/stats.yml`.
+Updated 2026-12-03 (UTC), recorded once a day by `.github/workflows/stats.yml`.
 
 | | App (.dmg) downloads |
 |---|---|
 | Total | **50** |
-| Since yesterday | +2 |
-| Last 7 days | n/a |
+| Since yesterday | +0 |
+| Last 7 days | +26 |
 | Installer script fetched | 14 |
 
-New downloads per day, last 60 days: `▃█▁▄▁▂`
+New downloads per day, last 60 days: `▃█▁▄▁▂▁`
 
 ## By version
 
