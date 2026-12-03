@@ -1,7 +1,7 @@
 import Cocoa
 import ApplicationServices
 
-// End-to-end test on a real Mac with MC Close running and Accessibility granted
+// End-to-end test on a real Mac with Mission Control Fixed running and Accessibility granted
 // (GitHub's macOS runners grant it). It opens TextEdit windows and Calculator, opens
 // Mission Control for real, and checks every button and shortcut on the window under
 // the pointer: close (⌘W and button), minimize (⌘M and button), zoom (button, then ⌥⌘F
@@ -64,9 +64,9 @@ func textEditWindowTitles() -> [String] {
     return ((attr(app, kAXWindowsAttribute) as [AXUIElement]?) ?? []).compactMap { attr($0, kAXTitleAttribute) }
 }
 
-/// MC Close's on-screen windows (the ✕ panel), in top-left global coordinates.
+/// Mission Control Fixed's on-screen windows (the ✕ panel), in top-left global coordinates.
 func overlayFrames() -> [CGRect] {
-    // Match by process, not name: the window server lists it under the display name "MC Close".
+    // Match by process, not name: the window server lists it under the display name "Mission Control Fixed".
     let pids = Set(NSRunningApplication.runningApplications(withBundleIdentifier: "io.github.anujbajaj4.MCClose")
         .map { Int($0.processIdentifier) })
     let info = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
@@ -190,7 +190,7 @@ func visibleScreenAX() -> CGRect {
     return CGRect(x: v.minX, y: h - v.maxY, width: v.width, height: v.height)
 }
 
-/// Is MC Close's event tap switched on? (nil if it has none.) macOS lists every tap.
+/// Is Mission Control Fixed's event tap switched on? (nil if it has none.) macOS lists every tap.
 func mcCloseTapEnabled() -> Bool? {
     var count: UInt32 = 0
     guard CGGetEventTapList(0, nil, &count) == .success, count > 0 else { return nil }
@@ -219,13 +219,13 @@ func windowSurvey(_ label: String) {
 let logAtStart = logText().count
 ok(AXIsProcessTrusted(), "this test process has Accessibility (needed to drive the mouse and keyboard)")
 ok(!NSRunningApplication.runningApplications(withBundleIdentifier: "io.github.anujbajaj4.MCClose").isEmpty,
-   "MC Close is running")
+   "Mission Control Fixed is running")
 
 let names = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "theta"]
 let dir = FileManager.default.temporaryDirectory.appendingPathComponent("mcclose-e2e")
 try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 for n in names {
-    try? "MC Close end-to-end test: \(n)\n".write(to: dir.appendingPathComponent("e2e-\(n).txt"), atomically: true, encoding: .utf8)
+    try? "Mission Control Fixed end-to-end test: \(n)\n".write(to: dir.appendingPathComponent("e2e-\(n).txt"), atomically: true, encoding: .utf8)
 }
 sh("open -a TextEdit " + names.map { "'\(dir.path)/e2e-\($0).txt'" }.joined(separator: " "))
 sh("open -a Calculator")
@@ -249,16 +249,16 @@ shot("1-windows")
 ok(!logText().dropFirst(logAtStart).contains("Dock layout shows Mission Control (no notification"),
    "backup check stays quiet while Mission Control is closed")
 let logBefore = logText().count
-ok(mcCloseTapEnabled() == false, "MC Close is out of the keyboard/mouse path while Mission Control is closed (tap: \(String(describing: mcCloseTapEnabled())))")
+ok(mcCloseTapEnabled() == false, "Mission Control Fixed is out of the keyboard/mouse path while Mission Control is closed (tap: \(String(describing: mcCloseTapEnabled())))")
 windowSurvey("Mission Control closed")
 sh("open -a 'Mission Control'")
 wait(2.5)
 shot("2-mission-control")
 windowSurvey("Mission Control open")
-ok(mcCloseTapEnabled() == true, "MC Close handles input while Mission Control is open")
+ok(mcCloseTapEnabled() == true, "Mission Control Fixed handles input while Mission Control is open")
 let opened = String(logText().dropFirst(logBefore))
 ok(opened.contains("Dock says AXExposeShowAllWindows") || opened.contains("Dock layout shows Mission Control (no notification"),
-   "MC Close noticed Mission Control opening")
+   "Mission Control Fixed noticed Mission Control opening")
 print("detected by: \(opened.contains("Dock layout shows") ? "Dock layout (backup)" : "Dock notification")")
 
 let elements = dockElements()
@@ -356,9 +356,9 @@ func noticedExit(since offset: Int) -> Bool {
 }
 key(53)   // Escape
 wait(2)
-ok(noticedExit(since: logBefore), "MC Close noticed Mission Control closing")
+ok(noticedExit(since: logBefore), "Mission Control Fixed noticed Mission Control closing")
 ok(overlayFrames().isEmpty, "buttons are gone after leaving Mission Control")
-ok(mcCloseTapEnabled() == false, "…and MC Close is out of the input path again")
+ok(mcCloseTapEnabled() == false, "…and Mission Control Fixed is out of the input path again")
 
 // ⌘W outside Mission Control must reach the app as usual.
 // Bring gamma to the front with Accessibility calls (an AppleScript here hung for 2 minutes in CI).
@@ -384,7 +384,7 @@ if let f = hover("e2e-theta"), clickButton(.fullScreen, on: f, window: "e2e-thet
     let became = waitFor(8) { boolAttr(teWindow("e2e-theta.txt"), "AXFullScreen") }
     shot("6-after-full-screen", inline: true)
     ok(became, "full-screen button left Mission Control and put the hovered window in full screen")
-    ok(noticedExit(since: logBeforeFullScreen), "…and MC Close noticed Mission Control closing")
+    ok(noticedExit(since: logBeforeFullScreen), "…and Mission Control Fixed noticed Mission Control closing")
 } else { ok(false, "buttons shown on theta") }
 if let theta = teWindow("e2e-theta.txt"), boolAttr(theta, "AXFullScreen") {
     _ = AXUIElementSetAttributeValue(theta, "AXFullScreen" as CFString, kCFBooleanFalse)
@@ -393,7 +393,7 @@ if let theta = teWindow("e2e-theta.txt"), boolAttr(theta, "AXFullScreen") {
 }
 
 sh("osascript -e 'tell application \"TextEdit\" to quit saving no' </dev/null 2>/dev/null")
-print("--- MC Close log during the test ---")
+print("--- Mission Control Fixed log during the test ---")
 print(String(logText().dropFirst(logBefore)))
 print(failures == 0 ? "END-TO-END: all passed" : "END-TO-END: \(failures) failed")
 exit(failures == 0 ? 0 : 1)

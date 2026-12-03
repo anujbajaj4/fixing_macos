@@ -36,14 +36,14 @@ jobs:
         run: |
           bash Tests/install_test.sh
           scripts/build.sh --test
-          codesign --verify --deep --strict build/MCClose.app
+          codesign --verify --deep --strict "build/Mission Control Fixed.app"
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "v${{ steps.v.outputs.version }}" build/MCClose.dmg install.sh \
-            --title "MC Close ${{ steps.v.outputs.version }}" \
+            --title "Mission Control Fixed ${{ steps.v.outputs.version }}" \
             --target "$GITHUB_SHA" \
             --notes-file .github/release-notes.md
 

@@ -13,7 +13,7 @@ for r in rows:
     d["installer"] += int(r["installer"])
     d["versions"][r["version"]] = int(r["dmg"])
 days = sorted(by_day)
-print("# MC Close downloads\n")
+print("# Mission Control Fixed downloads\n")
 if not days:
     print("No data yet.")
     sys.exit()

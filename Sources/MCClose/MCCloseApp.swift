@@ -6,12 +6,18 @@ import ServiceManagement
 struct MCCloseApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var state = AppState.shared
+    @StateObject private var desktops = DesktopNames.shared
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent(state: state)
+            MenuContent(state: state, desktops: desktops)
         } label: {
-            Image(systemName: state.trusted ? "xmark.rectangle" : "exclamationmark.triangle")
+            // One thing only: the desktop's name, or an icon when there's no name to show.
+            if state.trusted, let name = desktops.menuBarName {
+                Text(name)
+            } else {
+                Image(systemName: state.trusted ? "xmark.rectangle" : "exclamationmark.triangle")
+            }
         }
         .menuBarExtraStyle(.menu)
     }
@@ -19,6 +25,7 @@ struct MCCloseApp: App {
 
 struct MenuContent: View {
     @ObservedObject var state: AppState
+    @ObservedObject var desktops: DesktopNames
 
     var body: some View {
         Text(state.headline)
@@ -26,6 +33,14 @@ struct MenuContent: View {
         Text(Shortcut.summary)
         if let update = state.updateVersion {
             Button("Update to \(update)…") { state.installUpdate() }
+        }
+        if desktops.isOn && !desktops.desktops.isEmpty {
+            Divider()
+            Menu("Rename Desktop") {
+                ForEach(desktops.desktops) { d in
+                    Button(d.isActive ? "\(d.name) (this one)…" : "\(d.name)…") { desktops.askForName(d) }
+                }
+            }
         }
         Divider()
         if !state.trusted {
@@ -41,7 +56,7 @@ struct MenuContent: View {
         }
         Divider()
         Text("Version \(AppState.version)")
-        Button("Quit MC Close") { NSApp.terminate(nil) }.keyboardShortcut("q")
+        Button("Quit Mission Control Fixed") { NSApp.terminate(nil) }.keyboardShortcut("q")
     }
 }
 
@@ -104,7 +119,7 @@ final class AppState: ObservableObject {
 
     var headline: String {
         if !trusted { return "Needs Accessibility permission" }
-        return missionControlOpen ? "Mission Control is open" : "MC Close is on"
+        return missionControlOpen ? "Mission Control is open" : "Mission Control Fixed is on"
     }
 
     func setShowCloseButton(_ on: Bool) {
@@ -121,7 +136,7 @@ final class AppState: ObservableObject {
         startAtLogin = SMAppService.mainApp.status == .enabled
     }
 
-    /// Opens System Settings at Accessibility and adds MC Close to the list (switched off).
+    /// Opens System Settings at Accessibility and adds Mission Control Fixed to the list (switched off).
     func requestAccessibility() {
         _ = AX.isTrusted(prompt: true)
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
@@ -172,7 +187,7 @@ final class AppState: ObservableObject {
                 } else {
                     defaults.removeObject(forKey: "UpdateAvailable")
                     self.updateVersion = nil
-                    if userInitiated { Self.alert("MC Close is up to date", "You have version \(AppState.version), the latest.") }
+                    if userInitiated { Self.alert("Mission Control Fixed is up to date", "You have version \(AppState.version), the latest.") }
                 }
             }
         }.resume()
@@ -180,8 +195,8 @@ final class AppState: ObservableObject {
 
     private func offerUpdate(_ latest: String) {
         let alert = NSAlert()
-        alert.messageText = "MC Close \(latest) is available"
-        alert.informativeText = "You have \(AppState.version). Updating takes a few seconds and reopens MC Close."
+        alert.messageText = "Mission Control Fixed \(latest) is available"
+        alert.informativeText = "You have \(AppState.version). Updating takes a few seconds and reopens Mission Control Fixed."
         alert.addButton(withTitle: "Update")
         alert.addButton(withTitle: "Later")
         NSApp.activate(ignoringOtherApps: true)
@@ -199,7 +214,7 @@ final class AppState: ObservableObject {
     func installUpdate() {
         guard !updating else { return }   // one update at a time
         updating = true
-        Log.write("installing update: removing input handling and quitting; the installer reopens MC Close")
+        Log.write("installing update: removing input handling and quitting; the installer reopens Mission Control Fixed")
         beforeUpdate?()
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/bash")
@@ -229,6 +244,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let watcher = MissionControlWatcher()
     private let keyTap = KeyTap()
     private let overlay = WindowButtonsOverlay()
+    private let labels = DesktopLabels()
     private var permissionTimer: Timer?
     private var started = false
 
@@ -236,12 +252,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppDelegate.current = self
         let state = AppState.shared
         let os = ProcessInfo.processInfo.operatingSystemVersionString
-        Log.write("MC Close \(AppState.version) launched on macOS \(os); Accessibility \(state.trusted ? "granted" : "not granted")")
+        Log.write("Mission Control Fixed \(AppState.version) launched on macOS \(os); Accessibility \(state.trusted ? "granted" : "not granted")")
 
         state.beforeUpdate = { [weak self] in
             self?.keyTap.shutDown()
             self?.overlay.stop()
+            self?.labels.stop()
         }
+        DesktopNames.shared.startWatching()
         state.onButtonThemeChange = { [weak self] theme in self?.overlay.theme = theme }
         state.onButtonsChange = { [weak self] in self?.overlay.reloadButtons() }
         state.onShowCloseButtonChange = { [weak self] on in
@@ -283,6 +301,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Clicks on the buttons are caught by the tap: Mission Control would take them otherwise.
         keyTap.buttonAt = { [weak self] point, option in self?.overlay.button(at: point, optionHeld: option) }
         keyTap.onButton = { [weak self] action in self?.overlay.perform(action) }
+        keyTap.isTyping = { [weak self] in self?.labels.isEditing ?? false }
+        keyTap.onType = { [weak self] key, kind in self?.labels.type(key, as: kind) }
         if !keyTap.start() {
             // The permission can take a moment to apply to a running app; try again shortly.
             started = false
@@ -294,7 +314,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             AppState.shared.missionControlOpen = active
             // Input handling is on only while Mission Control is open.
             self?.keyTap.setEnabled(active)
-            if active { self?.overlay.start() } else { self?.overlay.leave() }
+            if active { self?.overlay.start(); self?.labels.start() } else { self?.overlay.leave(); self?.labels.stop() }
         }
         watcher.start()
     }
@@ -317,8 +337,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 // MARK: - Windows hosted in AppKit (SwiftUI Window scenes don't open reliably in menu-bar apps)
 
 final class AppWindow {
-    static let welcome = AppWindow(title: "Welcome to MC Close")
-    static let settings = AppWindow(title: "MC Close Settings")
+    static let welcome = AppWindow(title: "Welcome to Mission Control Fixed")
+    static let settings = AppWindow(title: "Mission Control Fixed Settings")
     private let title: String
     private var window: NSWindow?
     init(title: String) { self.title = title }
@@ -350,6 +370,10 @@ struct WelcomeView: View {
                 .font(.title2.bold())
             Text("Open Mission Control: every window gets its own buttons in its corner, just like its title bar: close, minimize, full screen, and zoom (+ fills the screen without a separate space; Option-clicking green does the same).")
                 .fixedSize(horizontal: false, vertical: true)
+            if DesktopNames.isSupported {
+                Text("Name your desktops too: move the pointer to the top of Mission Control, click “Desktop 1” and type.")
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Text("Shortcuts: " + Shortcut.summary)
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -360,17 +384,18 @@ struct WelcomeView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Allow Accessibility").bold()
                         if state.trusted {
-                            Text("Done. MC Close can see Mission Control and close windows.")
+                            Text("Done. Mission Control Fixed can see Mission Control and close windows.")
                                 .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
                         } else {
-                            Text("In System Settings, switch on MC Close under Privacy & Security ▸ Accessibility. This step ticks by itself.")
+                            Text("In System Settings, switch on Mission Control Fixed under Privacy & Security ▸ Accessibility. This step ticks by itself.")
                                 .foregroundStyle(.secondary)
                                 .fixedSize(horizontal: false, vertical: true)
                             HStack {
                                 Button("Open Accessibility Settings") { state.requestAccessibility() }
                                     .keyboardShortcut(.defaultAction)
                                 Button("Reset Permission") { state.resetAccessibility() }
-                                    .help("Use this if MC Close is already switched on but this step doesn't tick.")
+                                    .help("Use this if Mission Control Fixed is already switched on but this step doesn't tick.")
                             }
                             Text("Already switched on but no tick? Click Reset Permission, then switch it on again.")
                                 .font(.caption).foregroundStyle(.secondary)
@@ -381,10 +406,10 @@ struct WelcomeView: View {
                 GridRow {
                     StepIcon(done: state.startAtLogin)
                     VStack(alignment: .leading, spacing: 6) {
-                        Toggle("Start MC Close when I log in", isOn: Binding(
+                        Toggle("Start Mission Control Fixed when I log in", isOn: Binding(
                             get: { state.startAtLogin }, set: { state.setStartAtLogin($0) }))
                             .bold()
-                        Text("Optional. You can change this later from the menu bar icon.")
+                        Text("Optional. You can change this later in Settings.")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -402,7 +427,9 @@ struct WelcomeView: View {
             Divider()
             HStack(alignment: .top) {
                 Image(systemName: "xmark.rectangle")
-                Text("MC Close lives in the menu bar at the top right. If you can't see it, the notch may be hiding it.")
+                Text(DesktopNames.shared.isOn && DesktopNames.shared.showInMenuBar
+                     ? "Your desktop's name at the top right of the menu bar is Mission Control Fixed: click it for the menu. If you can't see it, the notch may be hiding it."
+                     : "Mission Control Fixed lives in the menu bar at the top right. If you can't see it, the notch may be hiding it.")
                     .font(.callout).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer()

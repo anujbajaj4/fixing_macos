@@ -355,7 +355,7 @@ final class WindowButtonsOverlay: NSObject {
     }
 
     /// Keeps only real windows: big enough, not tucked inside another thumbnail (unless the
-    /// thumbnail names its window), and matching exactly one window MC Close can act on.
+    /// thumbnail names its window), and matching exactly one window Mission Control Fixed can act on.
     private func apply(_ all: [Thumbnail]) {
         let now = Date()
         let sanity = ThumbnailSanity.check(all.map(\.frame), identified: all.map { $0.windowID != nil })
@@ -411,7 +411,7 @@ final class WindowButtonsOverlay: NSObject {
                     ? WindowCloser.window(withIDOf: t, trace: { lines.append($0) })
                     : snap.flatMap { WindowCloser.match(t, in: $0, trace: { lines.append($0) }).window }
                 // Only windows with a close button of their own get buttons: floating video
-                // tiles, panels and overlays have nothing for MC Close to press.
+                // tiles, panels and overlays have nothing for Mission Control Fixed to press.
                 if let w = window, AX.element(w, kAXCloseButtonAttribute) == nil {
                     lines.append("window has no close button")
                     window = nil
