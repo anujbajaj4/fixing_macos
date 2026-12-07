@@ -1,15 +1,15 @@
 # Mission Control Fixed downloads
 
-Updated 2026-12-06 (UTC), recorded once a day by `.github/workflows/stats.yml`.
+Updated 2026-12-07 (UTC), recorded once a day by `.github/workflows/stats.yml`.
 
 | | App (.dmg) downloads |
 |---|---|
 | Total | **53** |
 | Since yesterday | +0 |
-| Last 7 days | +11 |
+| Last 7 days | +5 |
 | Installer script fetched | 14 |
 
-New downloads per day, last 60 days: `▃█▁▄▁▂▁▁▂▁`
+New downloads per day, last 60 days: `▃█▁▄▁▂▁▁▂▁▁`
 
 ## By version
 
